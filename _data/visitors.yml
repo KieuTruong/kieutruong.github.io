@@ -1,17 +1,17 @@
 # Visitor numbers from GoatCounter - refreshed automatically by
 # .github/workflows/jekyll.yml (_scripts/update_visitors.rb).
 # The home page hides the visitor box while visits is 0.
-updated: 6 December 2026
+updated: 10 December 2026
 since: November 2026
-visits: 328
-country_count: 14
+visits: 388
+country_count: 15
 # Countries with the most visits
 countries:
-  - {name: "Vietnam", count: 293}
-  - {name: "United States", count: 18}
+  - {name: "Vietnam", count: 345}
+  - {name: "United States", count: 20}
+  - {name: "South Korea", count: 5}
   - {name: "France", count: 3}
   - {name: "Bangladesh", count: 2}
   - {name: "Spain", count: 2}
-  - {name: "South Korea", count: 2}
-  - {name: "Argentina", count: 1}
-  - {name: "Brazil", count: 1}
+  - {name: "India", count: 2}
+  - {name: "Japan", count: 2}
