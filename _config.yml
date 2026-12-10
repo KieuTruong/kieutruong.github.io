@@ -84,7 +84,7 @@ scholar:
   sort_by: year, month
   order: descending
 
-  bibtex_skip_fields: [abstract, month_numeric, cover, role]
+  bibtex_skip_fields: [abstract, month_numeric, cover, role, accepted, status]
 
   replace_strings: true
   join_strings: true
@@ -94,6 +94,9 @@ scholar:
   details_link: Details
 
   query: "@*"
+
+  # Tag for the year headings when a list is split with --group_by year
+  bibliography_group_tag: h4
 
   bibliography_list_attributes:
     reversed: "reversed"

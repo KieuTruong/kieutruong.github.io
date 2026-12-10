@@ -42,6 +42,16 @@
 <span class="pub-role">Early View</span>
 {% endif %}
 
+{% comment %} Set accepted={true} in ref.bib until the paper is published online {% endcomment %}
+{% if entry.accepted %}
+<span class="pub-role">Accepted</span>
+{% endif %}
+
+{% comment %} Review stage of a submitted manuscript, e.g. status={Under minor revision} {% endcomment %}
+{% if entry.status %}
+<span class="pub-role">{{ entry.status }}</span>
+{% endif %}
+
 {% if bibtest %}
 <a class="pub-btn" href="{{ site.url }}{{ site.baseurl }}/papers/{{ entry.file }}" target="_blank">PDF</a>
 {% endif %}

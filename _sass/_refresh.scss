@@ -402,6 +402,46 @@ ol.bibliography {
 @media (max-width: 576px) {
   ol.bibliography { padding-left: 2.1em; }
 }
+
+// Publications page: each section is split into year groups (separate lists), so the
+// numbers come from one counter per section instead, counting down from --pub-start
+.pub-section {
+  counter-reset: pub var(--pub-start, 0);
+  ol.bibliography {
+    list-style: none;
+    > li {
+      position: relative;
+      counter-increment: pub -1;
+      &::before {
+        content: counter(pub) ".";
+        position: absolute;
+        right: 100%;
+        top: 18px;
+        margin-right: .7em;
+        font-family: $font-sans;
+        font-size: .85rem;
+        font-weight: 600;
+        line-height: 1.7;
+        color: var(--text-3);
+      }
+      &:first-child::before { top: 4px; }
+    }
+  }
+}
+// Year heading above each group
+h4.bibliography {
+  font-family: $font-sans;
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--accent);
+  margin: 22px 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  .section-title + & { margin-top: 0; }
+  // Entries without a year in ref.bib end up in a group with an empty name
+  &:empty::before { content: "Year not listed"; }
+}
 .pub-row {
   display: flex;
   align-items: flex-start;
