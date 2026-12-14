@@ -551,8 +551,10 @@ h4.bibliography {
 
 // Opening: title, one big sentence, a frieze of the drawings
 .hx-title {
-  font-size: clamp(3rem, 13.2vw, 9.6rem);
+  // Sized so the word spans the page column exactly
+  font-size: calc((min(100vw, 1080px) - 32px) * .187);
   line-height: .86;
+  white-space: nowrap;
   letter-spacing: -.055em !important;
   margin: 12px 0 0 -.05em;
 }
@@ -565,26 +567,54 @@ h4.bibliography {
   max-width: 27em;
   margin: 40px 0 34px !important;
   text-wrap: pretty;
+  span { display: block; margin-top: .55em; }
   a { color: inherit; font-weight: 800; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .16em; text-decoration-color: var(--hx-paper); }
   a:hover { color: var(--accent); }
 }
 .hx-frieze {
   display: grid;
-  grid-template-columns: 2fr repeat(6, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   height: clamp(110px, 17vw, 190px);
   overflow: hidden;
+  background: var(--hx-ink);
   a { display: block; overflow: hidden; height: 100%; }
-  img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
-  a:first-child img { object-position: 100% 50%; }
+  // Taller than its window: the empty foot of each drawing is kept for the number on the posters
+  img { width: 100%; height: 130%; object-fit: cover; object-position: 50% 0; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  a:nth-child(3) img { object-position: 84% 0; }
   a:hover img { transform: scale(1.08); }
 }
+// On its own page the frieze runs edge to edge
+.hx-page .hx-frieze { width: 100vw; margin-left: calc(50% - 50vw); height: clamp(190px, 21vw, 340px); }
+body:has(.hx-page) { overflow-x: clip; }
+
+// Home page band, below the profile
+.hx-banner {
+  margin-bottom: 28px;
+  background: var(--hx-ink);
+  border-radius: 18px;
+  overflow: hidden;
+  .hx-frieze { height: clamp(120px, 16vw, 170px); }
+}
+.hx-banner-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 36px;
+  padding: 24px 30px 26px;
+  h2 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1; margin: 0; a { color: #fff; text-decoration: none; } }
+  p { font-size: 1.08rem; font-weight: 500; color: #c9ced6; }
+  p a { color: #fff; font-weight: 700; white-space: nowrap; text-decoration: underline; text-decoration-color: #ff7d60; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:hover { color: #ffb62e; }
+}
+
 .hx-heading {
   font-size: clamp(1.9rem, 5vw, 3.1rem);
   line-height: 1;
   margin: 88px 0 28px;
   scroll-margin-top: 92px;
 }
-.hx-sub { font-size: 1rem; line-height: 1.5; color: var(--text-2); max-width: 46em; margin: -14px 0 26px !important; }
+.hx-sub { font-size: 1rem; line-height: 1.5; color: var(--text-2); max-width: 44em; margin: -12px 0 28px !important; a { font-weight: 700; } }
 
 // Career timeline: one column per year, one row per award type / project / paper count
 .hx-chart { position: relative; font-size: .86rem; color: var(--text-2); }
@@ -663,136 +693,112 @@ h4.bibliography {
   i.is-member { background: transparent; box-shadow: inset 0 0 0 2px var(--text-3); }
 }
 
-// Awards: big years
-.hx-awards {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 44px 32px;
-  li { border-top: 5px solid var(--text); padding-top: 14px; }
-  h3 { font-size: 1.06rem; font-stretch: 100%; font-weight: 700; letter-spacing: -.01em; line-height: 1.35; margin: 12px 0 6px; }
-  p { font-size: .9rem; line-height: 1.5; color: var(--text-2); }
-}
-.hx-year { display: block; font-size: 3.6rem; font-stretch: 118%; font-weight: 800; letter-spacing: -.055em; line-height: 1; color: var(--hx-award); font-variant-numeric: tabular-nums; }
-
-// Projects
-.hx-lead {
-  background: var(--hx-blue);
-  color: #fff;
-  padding: 44px 44px 38px;
-  h3 { color: #fff; font-size: clamp(1.45rem, 3.3vw, 2.3rem); line-height: 1.14; margin: 0 0 34px; max-width: 21em; text-wrap: balance; }
-  dl { display: flex; flex-wrap: wrap; gap: 8px 48px; margin: 0; font-size: .98rem; line-height: 1.45; }
-  dt { font-weight: 800; }
-  dd { margin: 0; color: #dfe3ff; max-width: 24em; }
-}
-.hx-projects {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  li {
-    display: grid;
-    grid-template-columns: 150px minmax(0, 1fr) 190px;
-    gap: 24px;
-    align-items: baseline;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  h3 { font-size: 1.22rem; font-stretch: 105%; font-weight: 700; letter-spacing: -.015em; line-height: 1.3; margin: 0 0 3px; }
-  p { font-size: .92rem; line-height: 1.5; color: var(--text-2); }
-  .hx-when { font-weight: 800; font-size: 1.05rem; font-variant-numeric: tabular-nums; color: var(--text); }
-  .hx-role { font-size: .92rem; font-weight: 600; color: var(--text); }
-}
-
-// Key results: a drawing with the number on it, then the story
+// Key results: a poster with the number on it, a title and one sentence
+.hx-anchor, .hx-result { scroll-margin-top: 84px; }
 .hx-results {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 56px 24px;
+  gap: 40px 24px;
 }
 .hx-result {
-  scroll-margin-top: 92px;
   min-width: 0;
-  h3 { font-size: 1.28rem; font-stretch: 105%; line-height: 1.22; letter-spacing: -.02em; margin: 20px 0 10px; text-wrap: balance; }
-  .hx-story { font-family: $font-serif; font-size: 1rem; line-height: 1.6; color: var(--text-2); }
+  h3 { font-size: 1.36rem; font-stretch: 106%; line-height: 1.18; letter-spacing: -.02em; margin: 20px 0 8px; text-wrap: balance; }
 }
+.hx-story { font-family: $font-serif; font-size: 1.03rem; line-height: 1.55; color: var(--text-2); }
 .hx-poster {
   position: relative;
+  display: block;
   aspect-ratio: 5 / 6;
   overflow: hidden;
-  color: #fff;
-  &.is-dark { color: var(--hx-ink); }
-  img { width: 100%; height: 100%; object-fit: cover; }
+  color: #fff !important;
+  text-decoration: none;
+  &.is-dark { color: var(--hx-ink) !important; }
+  img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+  &:hover img { transform: scale(1.05); }
 }
-.hx-result:first-child .hx-poster { aspect-ratio: 11 / 7; }
 .hx-figure { position: absolute; left: 22px; right: 22px; bottom: 20px; }
-.hx-num { display: block; font-size: 3.4rem; font-stretch: 112%; font-weight: 800; letter-spacing: -.055em; line-height: 1; white-space: nowrap;
+.hx-num { display: block; font-size: 3.5rem; font-stretch: 112%; font-weight: 800; letter-spacing: -.055em; line-height: 1; white-space: nowrap;
   small { font-size: 1.1rem; font-weight: 700; letter-spacing: -.01em; }
 }
-.hx-num-label { display: block; font-size: .92rem; font-weight: 600; line-height: 1.35; margin-top: 6px; }
-.hx-meta { font-size: .9rem; line-height: 1.5; color: var(--text-2); margin-top: 14px !important; b { color: var(--text); font-weight: 700; } }
-.hx-cite {
-  margin-top: 8px;
-  font-size: .9rem;
-  summary { cursor: pointer; font-weight: 700; color: var(--accent); width: fit-content; }
-  ol.bibliography { list-style: none; padding: 12px 0 0; > li { padding: 0; } }
-  .pub-cover-link { display: none; }
-  .pub-ref { font-size: .88rem; line-height: 1.55; color: var(--text-2); i { color: inherit; } }
-}
-@media (min-width: 768px) {
-  .hx-result:first-child {
+.hx-num-label { display: block; font-size: .94rem; font-weight: 600; line-height: 1.35; margin-top: 6px; }
+.hx-meta { font-size: .9rem; line-height: 1.5; color: var(--text-2); margin-top: 12px !important; a { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; } a:hover { color: var(--accent); } }
+.hx-more { font-size: 1.02rem; line-height: 1.55; color: var(--text-2); margin: 30px 0 0 !important; a { font-weight: 700; } }
+
+// Projects: one block of colour, the one I lead on top
+.hx-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hx-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 260px;
+  padding: 28px;
+  color: var(--hx-ink);
+  background: #c3b1ff;
+  &:nth-child(3n) { background: #ff6b4a; }
+  &:nth-child(3n + 1) { background: #ffc4d6; }
+  h3 { color: inherit; font-size: 1.42rem; font-stretch: 105%; line-height: 1.16; margin: 0; }
+  p { font-size: .95rem; line-height: 1.5; b { font-weight: 800; } }
+  &:first-child {
     grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 13fr) minmax(0, 7fr);
-    gap: 36px;
-    align-items: start;
-    .hx-figure { left: 32px; bottom: 28px; }
-    .hx-num { font-size: clamp(4.4rem, 8.6vw, 6.3rem); }
-    .hx-num-label { font-size: 1.1rem; max-width: 11em; }
-    h3 { font-size: 1.9rem; line-height: 1.1; margin-top: 0; }
-    .hx-story { font-size: 1.1rem; }
+    min-height: 0;
+    padding: 44px;
+    color: #fff;
+    background: var(--hx-blue);
+    h3 { font-size: clamp(1.45rem, 3.4vw, 2.4rem); font-stretch: 118%; line-height: 1.12; max-width: 21em; text-wrap: balance; }
+    p { font-size: 1.05rem; }
   }
 }
-.hx-more { margin: 48px 0 0 !important; font-size: 1.15rem; font-weight: 800; a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; } }
 
-// Patents
-.hx-patents {
-  ol.bibliography {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
-    > li, > li:first-child { border-top: 5px solid var(--text); padding: 16px 0 0; }
-  }
-  .pub-ref { font-family: "Archivo", $font-sans; font-size: .95rem; line-height: 1.55; color: var(--text-2);
-    i { font-style: normal; font-weight: 700; color: var(--text); }
-    .me { color: var(--text); }
-  }
+// Patents: the granted one filled, applications outlined
+.hx-patents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.hx-patent {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 26px;
+  box-shadow: inset 0 0 0 2px var(--text-3);
+  b { font-size: .95rem; font-weight: 700; }
+  h3 { font-size: 1.2rem; font-stretch: 104%; font-weight: 700; line-height: 1.25; letter-spacing: -.015em; margin: 10px 0 24px; }
+  p { margin-top: auto; font-size: .92rem; color: var(--text-2); }
+  &.is-granted { background: #0b7a6b; color: #fff; box-shadow: none; h3, p { color: #fff; } }
 }
-.hx-note { font-size: .86rem; color: var(--text-2); margin-top: 18px !important; }
 
-@media (max-width: 991px) {
-  .hx-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+// Awards: the latest one large, the rest as a list
+.hx-awards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  padding: 44px;
+  background: #ffb62e;
+  color: var(--hx-ink);
+  ul { list-style: none; margin: 0; padding: 0; align-self: end; }
+  li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 2px solid var(--hx-ink); font-size: 1rem; line-height: 1.4; font-weight: 500; }
+  li b { font-weight: 800; }
+}
+.hx-year { display: block; font-size: clamp(5rem, 14vw, 9.4rem); font-stretch: 118%; font-weight: 800; letter-spacing: -.065em; line-height: .84; margin-left: -.04em; }
+.hx-award-lead {
+  h3 { color: inherit; font-size: 1.6rem; line-height: 1.14; margin: 28px 0 8px; }
+  p { font-size: .98rem; line-height: 1.5; }
+}
+
+@media (max-width: 899px) {
+  .hx-awards { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
 @media (max-width: 767px) {
   .hx-heading { margin: 64px 0 22px; }
-  .hx-frieze { grid-template-columns: repeat(4, 1fr); height: 190px; grid-auto-rows: 95px;
-    a:first-child { grid-column: span 2; } }
-  .hx-awards, .hx-patents ol.bibliography { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .hx-lead { padding: 28px 22px; }
-  .hx-projects li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 18px 0; }
+  .hx-frieze { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); height: 210px !important; }
+  .hx-page .hx-frieze { height: 290px !important; }
+  .hx-banner-text { padding: 20px; }
+  .hx-results { grid-template-columns: minmax(0, 1fr); }
+  .hx-projects, .hx-patents { grid-template-columns: minmax(0, 1fr); }
+  .hx-patents { gap: 14px; }
+  .hx-tile { min-height: 0; gap: 24px; padding: 24px 22px; &:first-child { padding: 28px 22px; } }
+  .hx-awards { padding: 28px 22px; }
   .hx-chart { font-size: .78rem; }
   .hx-dots i { width: 11px; height: 11px; }
   .hx-col { width: calc(100% - 2px); > b { font-size: .7rem; } }
 }
-@media (max-width: 599px) {
-  .hx-results { grid-template-columns: minmax(0, 1fr); gap: 44px; }
-  .hx-result:first-child .hx-num { font-size: 3.3rem; }
-  .hx-result:first-child .hx-num-label { max-width: 11em; }
-}
-@media (prefers-reduced-motion: reduce) { .hx-frieze img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hx-frieze img, .hx-poster img { transition: none; } }
 
 // ---------- Footer ----------
 #footer {

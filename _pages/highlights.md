@@ -6,8 +6,9 @@ permalink: /highlights/
 ---
 
 {% comment %}
-  Awards come from _data/awards.yml, projects from _data/grants.yml, key results from
-  _data/highlights.yml, and citations, patents and counts from assets/ref.bib.
+  Order: key results by theme, projects, patents, awards, then everything on one timeline.
+  Results come from _data/highlights.yml, projects from _data/grants.yml, awards from
+  _data/awards.yml, and citations, patents and counts from assets/ref.bib.
   Grants and awards are stored as "YEAR, title, organization [role]".
 {% endcomment %}
 {% capture n_articles %}{% bibliography_count --query @article %}{% endcapture %}
@@ -26,22 +27,112 @@ permalink: /highlights/
 {% assign y1 = 2028 %}
 {% assign n_years = y1 | minus: y0 | plus: 1 %}
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&display=swap">
+{% include highlights_fonts.html %}
 
-<div class="hx" markdown="0">
+<div class="hx hx-page" markdown="0">
 
 <h1 class="hx-title">Highlights</h1>
 <p class="hx-intro">
-  <a href="#awards">{{ site.data.awards | size }} awards</a>, <a href="#projects">{{ site.data.grants | size }} funded projects</a>,
-  <a href="#results">{{ n_articles }} journal articles</a> and <a href="#patents">{{ n_patents }} patent filings</a>, on materials that absorb light, store energy and turn seawater into hydrogen.
+  I design materials that absorb light, store energy and turn seawater into hydrogen.
+  <span><a href="#results">{{ n_articles }} journal articles</a>, <a href="#projects">{{ site.data.grants | size }} funded projects</a>, <a href="#patents">{{ n_patents }} patent filings</a> and <a href="#awards">{{ site.data.awards | size }} awards</a> so far.</span>
 </p>
 
-<nav class="hx-frieze" aria-label="Key results">
-{% for h in site.data.highlights %}<a href="#{{ h.paper }}-result" title="{{ h.title }}"><img src="{{ site.baseurl }}/images/highlights/{{ h.art }}.svg" alt="{{ h.title }}"></a>{% endfor %}
-</nav>
+{% include highlights_frieze.html %}
+
+<div id="results" class="hx-anchor">
+{% for group in site.data.highlights %}
+<section class="hx-theme">
+  <h2 class="hx-heading">{{ group.theme }}</h2>
+  <p class="hx-sub">{{ group.intro }}</p>
+  <div class="hx-results">
+  {% for h in group.results %}
+    {% capture cite %}{% bibliography --query @*[key={{h.paper}}] %}{% endcapture %}
+    {% comment %} Journal, year, DOI and my role are read from the formatted citation {% endcomment %}
+    {% assign journal = cite | split: "<i>" | slice: 1 | first | split: "</i>" | first %}
+    {% assign year = cite | split: " (20" | slice: 1 | first | slice: 0, 2 | prepend: "20" %}
+    {% assign doi = cite | split: 'href="https://doi.org/' | slice: 1 | first | split: '"' | first %}
+    {% assign author1 = cite | split: 'class="pub-ref">' | slice: 1 | first | split: ", " | first %}
+    {% assign role = "Co-author" %}
+    {% if cite contains 'pub-role">Co-corresponding' %}{% assign role = "Co-corresponding author" %}
+    {% elsif cite contains 'pub-role">Co-first' %}{% assign role = "Co-first author" %}
+    {% elsif author1 contains 'class="me"' %}{% assign role = "First author" %}{% endif %}
+    <article class="hx-result" id="{{ h.paper }}-result">
+      <a class="hx-poster is-{{ h.ink }}" href="https://doi.org/{{ doi }}" target="_blank" aria-label="Read the paper: {{ h.title }}">
+        <img src="{{ site.baseurl }}/images/highlights/{{ h.art }}.svg" alt="" loading="lazy">
+        <span class="hx-figure">
+          <span class="hx-num">{{ h.stat }}{% if h.stat_unit %} <small>{{ h.stat_unit }}</small>{% endif %}</span>
+          <span class="hx-num-label">{{ h.stat_label }}</span>
+        </span>
+      </a>
+      <h3>{{ h.title }}</h3>
+      <p class="hx-story">{{ h.summary }}</p>
+      <p class="hx-meta"><a href="https://doi.org/{{ doi }}" target="_blank">{{ journal }}</a>, {{ year }}<br>{{ role }}</p>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+{% endfor %}
+</div>
+<p class="hx-more"><a href="{{ site.baseurl }}/publications/">All {{ n_articles }} articles</a>, {{ n_lead }} of them as first, co-first or co-corresponding author, with {{ site.data.scholar.citations }} citations on <a href="{{ site.data.scholar.profile }}" target="_blank">Google Scholar</a>.</p>
+
+<h2 class="hx-heading" id="projects">Funded projects</h2>
+{% assign current = site.data.grants | where: "highlight", true %}
+<div class="hx-projects">
+{% for grant in current %}
+  {% assign g_date = grant.name | split: ", " | first %}
+  {% assign g_role = grant.name | split: " [" | last | split: "]" | first | replace: "PI", "Principal investigator" %}
+  {% assign g_rest = grant.name | remove_first: g_date | remove_first: ", " | split: " [" | first | strip | append: "#" | remove: ".#" | remove: "#" %}
+  {% assign g_title = g_rest | split: ", " | first %}
+  {% assign g_org = g_rest | remove_first: g_title | remove_first: ", " %}
+  <article class="hx-tile">
+    <h3>{{ g_title | split: " (" | first }}</h3>
+    <p><b>{{ g_role }}</b>, {{ g_date | replace: "-", "–" }}<br>{{ g_org }}</p>
+  </article>
+{% endfor %}
+</div>
+{% assign n_earlier = site.data.grants | size | minus: current.size %}
+<p class="hx-more">{{ n_earlier }} earlier grants and fellowships are on the <a href="#timeline">timeline</a>.</p>
+
+<h2 class="hx-heading" id="patents">Patents</h2>
+{% capture pats %}{% bibliography --query @misc %}{% endcapture %}
+{% assign pats = pats | split: 'class="pub-ref">' %}
+<div class="hx-patents">
+{% comment %} Granted patents first, then applications {% endcomment %}
+{% assign passes = "granted,applied" | split: "," %}
+{% for pass in passes %}{% for p in pats offset: 1 %}
+  {% assign state = "granted" %}{% if p contains "Patent Application" %}{% assign state = "applied" %}{% endif %}
+  {% if state == pass %}
+  {% assign p_title = p | split: "<i>" | slice: 1 | first | split: "</i>" | first %}
+  {% assign p_year = p | split: " (20" | slice: 1 | first | slice: 0, 2 | prepend: "20" %}
+  {% assign p_no = p | split: " No. " | slice: 1 | first | split: "</span>" | first | strip | append: "#" | remove: ".#" | remove: "#" %}
+  <article class="hx-patent is-{{ state }}">
+    <b>{% if state == "granted" %}Granted{% else %}Application{% endif %}, {{ p_year }}</b>
+    <h3>{{ p_title }}</h3>
+    <p>Korea, No. {{ p_no }}</p>
+  </article>
+  {% endif %}
+{% endfor %}{% endfor %}
+</div>
+
+<h2 class="hx-heading" id="awards">Awards</h2>
+<div class="hx-awards">
+{% for award in site.data.awards %}
+  {% assign a_date = award.name | split: ", " | first %}
+  {% assign a_rest = award.name | remove_first: a_date | remove_first: ", " | strip %}
+  {% assign a_title = a_rest | split: ", " | first %}
+  {% assign a_org = a_rest | remove_first: a_title | remove_first: ", " %}
+  {% if forloop.first %}
+  <article class="hx-award-lead"><span class="hx-year">{{ a_date }}</span><h3>{{ a_title }}</h3><p>{{ a_org }}</p></article>
+  <ul>
+  {% else %}
+    <li><b>{{ a_date }}</b><span>{{ a_title }}</span></li>
+  {% endif %}
+{% endfor %}
+  </ul>
+</div>
 
 <h2 class="hx-heading" id="timeline">The path so far</h2>
-<p class="hx-sub">Awards, funded projects and journal articles by year. Point at or tap any mark for details.</p>
+<p class="hx-sub">Every award, project and article by year. Point at or tap a mark for details.</p>
 
 <div class="hx-chart" style="--hx-n: {{ n_years }}">
   <div class="hx-row is-awards">
@@ -101,80 +192,5 @@ permalink: /highlights/
   </div>
   <div class="hx-key"><span><i></i> Principal investigator</span><span><i class="is-member"></i> Researcher</span></div>
 </div>
-
-<h2 class="hx-heading" id="awards">Awards and prizes</h2>
-<ul class="hx-awards">
-{% for award in site.data.awards %}
-  {% assign a_date = award.name | split: ", " | first %}
-  {% assign a_rest = award.name | remove_first: a_date | remove_first: ", " | strip %}
-  {% assign a_title = a_rest | split: ", " | first %}
-  {% assign a_org = a_rest | remove_first: a_title | remove_first: ", " %}
-  <li><span class="hx-year">{{ a_date }}</span><h3>{{ a_title }}</h3>{% if a_org != "" %}<p>{{ a_org }}</p>{% endif %}</li>
-{% endfor %}
-</ul>
-
-<h2 class="hx-heading" id="projects">Research projects</h2>
-{% assign current = site.data.grants | where: "highlight", true %}
-{% assign earlier = site.data.grants | where_exp: "g", "g.highlight != true" %}
-{% assign ordered = current | concat: earlier %}
-{% for grant in ordered %}
-  {% assign g_date = grant.name | split: ", " | first %}
-  {% assign g_role = grant.name | split: " [" | last | split: "]" | first | replace: "PI", "Principal investigator" %}
-  {% assign g_rest = grant.name | remove_first: g_date | remove_first: ", " | split: " [" | first | strip | append: "#" | remove: ".#" | remove: "#" %}
-  {% assign g_title = g_rest | split: ", " | first %}
-  {% assign g_org = g_rest | remove_first: g_title | remove_first: ", " %}
-  {% assign g_title = g_title | split: " (" | first %}
-  {% if forloop.first %}
-<article class="hx-lead">
-  <h3>{{ g_title }}</h3>
-  <dl>
-    <div><dt>{{ g_date | replace: "-", "–" }}</dt><dd>{{ g_role }}</dd></div>
-    <div><dt>Funded by</dt><dd>{{ g_org }}</dd></div>
-  </dl>
-</article>
-<ul class="hx-projects">
-  {% else %}
-  <li><span class="hx-when">{{ g_date | replace: "-", "–" }}</span><div><h3>{{ g_title }}</h3>{% if g_org != "" %}<p>{{ g_org }}</p>{% endif %}</div><span class="hx-role">{{ g_role }}</span></li>
-  {% endif %}
-{% endfor %}
-</ul>
-
-<h2 class="hx-heading" id="results">Key results</h2>
-<div class="hx-results">
-{% for h in site.data.highlights %}
-  {% capture cite %}{% bibliography --query @*[key={{h.paper}}] %}{% endcapture %}
-  {% comment %} Journal, year and my role are read from the formatted citation {% endcomment %}
-  {% assign journal = cite | split: "<i>" | slice: 1 | first | split: "</i>" | first %}
-  {% assign year = cite | split: " (20" | slice: 1 | first | slice: 0, 2 | prepend: "20" %}
-  {% assign author1 = cite | split: 'class="pub-ref">' | slice: 1 | first | split: ", " | first %}
-  {% assign role = "Co-author" %}
-  {% if cite contains 'pub-role">Co-corresponding' %}{% assign role = "Co-corresponding author" %}
-  {% elsif cite contains 'pub-role">Co-first' %}{% assign role = "Co-first author" %}
-  {% elsif author1 contains 'class="me"' %}{% assign role = "First author" %}{% endif %}
-  <article class="hx-result" id="{{ h.paper }}-result">
-    <div class="hx-poster is-{{ h.ink }}">
-      <img src="{{ site.baseurl }}/images/highlights/{{ h.art }}.svg" alt="" loading="lazy">
-      <div class="hx-figure">
-        <span class="hx-num">{{ h.stat }}{% if h.stat_unit %} <small>{{ h.stat_unit }}</small>{% endif %}</span>
-        <span class="hx-num-label">{{ h.stat_label }}</span>
-      </div>
-    </div>
-    <div>
-      <h3>{{ h.title }}</h3>
-      <p class="hx-story">{{ h.summary }}</p>
-      <p class="hx-meta"><b>{{ journal }}</b>, {{ year }}<br>{{ role }}</p>
-      <details class="hx-cite"><summary>Full citation</summary>{{ cite }}</details>
-    </div>
-  </article>
-{% endfor %}
-</div>
-<p class="hx-more"><a href="{{ site.url }}{{ site.baseurl }}/publications/">See all publications</a></p>
-
-<h2 class="hx-heading" id="patents">Patents</h2>
-<div class="hx-patents">
-{% bibliography --query @misc %}
-</div>
-
-<p class="hx-note">Patents: {{ n_granted }} granted and {{ n_pending }} applications, all in Korea. {{ n_lead }} of the {{ n_articles }} journal articles are as first, co-first or co-corresponding author. <a href="{{ site.data.scholar.profile }}" target="_blank">Google Scholar</a> lists {{ site.data.scholar.citations }} citations ({{ site.data.scholar.updated }}).</p>
 
 </div>

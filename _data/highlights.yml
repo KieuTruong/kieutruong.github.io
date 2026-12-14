@@ -1,81 +1,61 @@
-# Key results shown on /highlights/, in this order (the first one is shown largest).
+# Key results shown on /highlights/, grouped by theme. Keep three results per theme so the rows stay full.
+#   paper: the entry's key in assets/ref.bib (journal, year, DOI and my role are read from there)
 #   art: the drawing in images/highlights/<art>.svg; ink: light or dark text on top of it
-#   paper: the entry's key in assets/ref.bib (the citation, cover and buttons come from there)
 #   stat / stat_label: the headline number, as reported in the paper's abstract
-- paper: truong2024super
-  art: super-black
-  ink: light
-  stat: ">99%"
-  stat_label: light absorption from UV to mid‑infrared
-  title: A super-black coating grown directly on commercial aluminum
-  summary: >-
-    The first carbon nanofiber black coating on commercial anodized Al(6061). The nickel already
-    embedded in the anodized layer catalyzes the growth, so no separate catalyst has to be deposited,
-    and the process also works on concave parts and optical baffles.
+- theme: Absorbing light
+  intro: >-
+    Carbon nanostructures that swallow almost all light, for space optics and solar heat.
+    <a href="https://doi.org/10.1002/admt.71446" target="_blank">My 2026 review</a> sets out a design framework for the field.
+  results:
+    - paper: truong2024super
+      art: super-black
+      ink: light
+      stat: ">99%"
+      stat_label: of light absorbed, UV to mid‑infrared
+      title: Super-black, grown directly on aluminum
+      summary: Nickel already in the anodized surface grows the carbon nanofibers, so no extra catalyst is needed.
 
-- paper: yuk2025direct
-  art: baffle
-  ink: light
-  stat: ">10 dB"
-  stat_label: less stray light than black anodizing
-  title: Super-black baffles that suppress stray light
-  summary: >-
-    Applied to optical baffles, the nanofiber coating cut stray light by more than 10 dB compared with
-    conventional black anodizing, in both simulation and experiment. It is also hydrophobic,
-    electrically conductive and stable under mechanical agitation and UV exposure.
+    - paper: yuk2025direct
+      art: baffle
+      ink: light
+      stat: ">10 dB"
+      stat_label: less stray light than black anodizing
+      title: Cleaner optics for space
+      summary: The coating on optical baffles, proven in both simulation and experiment.
 
-- paper: truong2025highly
-  art: absorber
-  ink: dark
-  stat: "98%"
-  stat_label: average absorption, 250–⁠1500 nm
-  title: A stretchable, floating absorber for desalination and de-icing
-  summary: >-
-    Carbon nanotubes in a patterned Ecoflex sheet reach 74.6 °C under one sun. The sheet floats on
-    water to drive solar evaporation, melts surrounding ice within 30 minutes under two suns, and keeps
-    its optical properties after stretching and salt aging.
+    - paper: truong2025highly
+      art: absorber
+      ink: dark
+      stat: "98%"
+      stat_label: average absorption, 250–⁠1500 nm
+      title: A stretchable sheet that harvests sunlight
+      summary: It floats for desalination, melts ice, and reaches 74.6 °C under one sun.
 
-- paper: truong2026superblack
-  art: layers
-  ink: dark
-  stat: "Review"
-  stat_label: structure, fabrication and applications
-  title: A design framework for super-black aluminum
-  summary: >-
-    This review connects surface structure, fabrication route and optical performance for super-black
-    aluminum, and identifies the main gap before real hardware: few coatings have been
-    measured again after environmental exposure.
+- theme: Making and storing clean energy
+  intro: Catalysts and electrodes that produce hydrogen, recycle nitrogen and store charge.
+  results:
+    - paper: tran2024dopant
+      art: seawater
+      ink: light
+      stat: ">100 h"
+      stat_label: stable in natural seawater
+      title: Hydrogen from the sea
+      summary: A ruthenium-doped phosphide catalyst that outperforms commercial 20% Pt/C at high current density.
 
-- paper: truong2026
-  art: dual-atom
-  ink: dark
-  stat: "~9.8"
-  stat_unit: mg h<sup>−1</sup> cm<sup>−2</sup>
-  stat_label: ammonia yield at −0.2 V vs RHE
-  title: Turning nitrite pollution into ammonia with paired Co and Ru atoms
-  summary: >-
-    Neighboring cobalt and ruthenium atoms on porous carbon nanofibers share the work: cobalt splits
-    water while ruthenium binds nitrite. The catalyst reaches about 75% Faradaic efficiency and stays
-    stable over 10 cycles.
+    - paper: truong2026
+      art: dual-atom
+      ink: dark
+      stat: "~9.8"
+      stat_unit: mg h<sup>−1</sup> cm<sup>−2</sup>
+      stat_label: ammonia yield at −0.2 V vs RHE
+      title: From nitrite pollution to ammonia
+      summary: Paired cobalt and ruthenium atoms share the work. One splits water, the other binds nitrite.
 
-- paper: tran2024dopant
-  art: seawater
-  ink: light
-  stat: ">100 h"
-  stat_label: stable operation in natural seawater
-  title: Hydrogen from natural seawater
-  summary: >-
-    A ruthenium-doped NiCoFe phosphide made from a metal–organic framework ran for more than 100 hours
-    at 85 mA cm<sup>−2</sup> in natural seawater, and outperformed commercial 20% Pt/C at high current density.
-
-- paper: le2020synergetic
-  art: yarn
-  ink: dark
-  stat: "1065"
-  stat_unit: mF cm<sup>−2</sup>
-  stat_label: maximum electrode capacitance
-  title: A supercapacitor in the form of a yarn
-  summary: >-
-    Zinc oxide nanorods and a nickel–cobalt hydroxide layer on carbon nanotube yarn give a flexible
-    electrode for wearable energy storage. The assembled device keeps nearly 100% of its capacity when
-    bent to 150°.
+    - paper: le2020synergetic
+      art: yarn
+      ink: dark
+      stat: "1065"
+      stat_unit: mF cm<sup>−2</sup>
+      stat_label: maximum electrode capacitance
+      title: A supercapacitor spun into yarn
+      summary: The flexible device keeps nearly 100% of its capacity when bent to 150°.
