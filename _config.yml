@@ -32,6 +32,7 @@ contact: >
 # Pages shown in navbar
 nav_pages:
   - name: about
+  - name: highlights
   - name: research
   - name: publications
   - name: teaching

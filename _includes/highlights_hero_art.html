@@ -1,0 +1,45 @@
+{% comment %}
+  Decorative art for the /highlights/ banner: a spectrum of light rays absorbed by a carbon
+  nanofiber "forest". The fibers are generated with fixed arithmetic, so every build is identical.
+{% endcomment %}
+<svg class="hl-art" viewBox="0 0 1080 340" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="hl-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset=".72" stop-color="#fff" stop-opacity=".75"/>
+      <stop offset=".94" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="hl-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="340">
+      <rect width="1080" height="340" fill="url(#hl-fade)"/>
+    </mask>
+    <linearGradient id="hl-fiber" gradientUnits="userSpaceOnUse" x1="0" y1="215" x2="0" y2="325">
+      <stop offset="0" stop-color="#4b6773"/>
+      <stop offset=".45" stop-color="#14212a"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <radialGradient id="hl-glow" gradientUnits="userSpaceOnUse" cx="800" cy="215" r="300" gradientTransform="matrix(1 0 0 .5 0 107)">
+      <stop offset="0" stop-color="#9fd8e6" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#9fd8e6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="340" fill="url(#hl-glow)"/>
+  <g mask="url(#hl-mask)" class="hl-rays">
+    {% assign colors = "#ff5a4f,#ff9440,#ffd34d,#74d680,#45c4dc,#5a8dff,#a274f0" | split: "," %}
+    {% for c in colors %}
+    {% assign x1 = forloop.index0 | times: 23 | plus: 900 %}
+    {% assign x2 = forloop.index0 | times: 23 | plus: 690 %}
+    <line x1="{{ x1 }}" y1="-20" x2="{{ x2 }}" y2="330" stroke="{{ c }}" stroke-width="5" pathLength="1"/>
+    {% endfor %}
+  </g>
+  <g fill="none" stroke="url(#hl-fiber)" stroke-width="3.4" stroke-linecap="round">
+    {% for i in (0..216) %}
+    {% assign x = i | times: 5 %}
+    {% assign h = i | times: 37 | modulo: 53 %}
+    {% assign lean = i | times: 29 | modulo: 23 | minus: 11 %}
+    {% assign bend = i | times: 17 | modulo: 15 | minus: 7 %}
+    {% assign top = 275 | minus: h %}
+    {% assign mid = top | plus: 342 | divided_by: 2 %}
+    <path d="M{{ x }} 342Q{{ x | plus: bend }} {{ mid }} {{ x | plus: lean }} {{ top }}"/>
+    {% endfor %}
+  </g>
+</svg>
