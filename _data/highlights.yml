@@ -1,7 +1,10 @@
-# Key results shown on /highlights/, in this order.
+# Key results shown on /highlights/, in this order (the first one is shown largest).
+#   art: the drawing in images/highlights/<art>.svg; ink: light or dark text on top of it
 #   paper: the entry's key in assets/ref.bib (the citation, cover and buttons come from there)
 #   stat / stat_label: the headline number, as reported in the paper's abstract
 - paper: truong2024super
+  art: super-black
+  ink: light
   stat: ">99%"
   stat_label: light absorption from UV to mid‑infrared
   title: A super-black coating grown directly on commercial aluminum
@@ -11,6 +14,8 @@
     and the process also works on concave parts and optical baffles.
 
 - paper: yuk2025direct
+  art: baffle
+  ink: light
   stat: ">10 dB"
   stat_label: less stray light than black anodizing
   title: Super-black baffles that suppress stray light
@@ -20,6 +25,8 @@
     electrically conductive and stable under mechanical agitation and UV exposure.
 
 - paper: truong2025highly
+  art: absorber
+  ink: dark
   stat: "98%"
   stat_label: average absorption, 250–⁠1500 nm
   title: A stretchable, floating absorber for desalination and de-icing
@@ -29,6 +36,8 @@
     its optical properties after stretching and salt aging.
 
 - paper: truong2026superblack
+  art: layers
+  ink: dark
   stat: "Review"
   stat_label: structure, fabrication and applications
   title: A design framework for super-black aluminum
@@ -38,6 +47,8 @@
     measured again after environmental exposure.
 
 - paper: truong2026
+  art: dual-atom
+  ink: dark
   stat: "~9.8"
   stat_unit: mg h<sup>−1</sup> cm<sup>−2</sup>
   stat_label: ammonia yield at −0.2 V vs RHE
@@ -48,6 +59,8 @@
     stable over 10 cycles.
 
 - paper: tran2024dopant
+  art: seawater
+  ink: light
   stat: ">100 h"
   stat_label: stable operation in natural seawater
   title: Hydrogen from natural seawater
@@ -56,6 +69,8 @@
     at 85 mA cm<sup>−2</sup> in natural seawater, and outperformed commercial 20% Pt/C at high current density.
 
 - paper: le2020synergetic
+  art: yarn
+  ink: dark
   stat: "1065"
   stat_unit: mF cm<sup>−2</sup>
   stat_label: maximum electrode capacitance

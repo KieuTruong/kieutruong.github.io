@@ -1,19 +1,24 @@
-# highlight: true shows the project as a card on /highlights/
-# (icon: a Font Awesome 4.7 name; the first one is shown largest); the others are listed there as earlier projects
+# highlight: true shows the project among the current projects on /highlights/ (the first one is shown largest)
+# short: the name used in the timeline there; projects with the same short name share a row
 - name: "2026–2028, Engineering Nickel Cation Vacancies in Metal–Organic Framework Derived Catalysts for Enhanced Oxygen Evolution Reaction (VINUNI.2526.CMIT.18; Jul 2026 – Jan 2028), Center for Materials Innovation and Technology (CMIT), VinUniversity, Vietnam. [PI]"
+  short: Nickel-vacancy catalysts
   highlight: true
-  icon: fa-tint
 - name: 2025-2028, Low-Temperature Hybrid Bonding for Advanced Semiconductor Packaging, NRF/BRL, Korea. [Researcher] 
+  short: Semiconductor packaging
   highlight: true
-  icon: fa-microchip
 - name: 2025-2027, High-Damage-Threshold EUV/X-ray Coating Technology, Joint Research/NRF, Korea. [Researcher] 
+  short: EUV and X-ray coatings
   highlight: true
-  icon: fa-bolt
 - name: 2022–2026, Proximity Sensor & Docking System for Satellite Maneuvering, ADD/CMCA, Korea. [Researcher] 
+  short: Satellite docking
   highlight: true
-  icon: fa-rocket
 - name: 2021, Grant for Scientific Research, Ho Chi Minh City Institute of Physics, Vietnam Academy of Science and Technology, Vietnam. [PI] 
+  short: Institute of Physics grants
 - name: 2021, Institutional Program for Young Researchers, Vietnam Academy of Science and Technology, Vietnam. [PI] 
+  short: Young researcher program
 - name: 2020, Grant for Scientific Research, Ho Chi Minh City Institute of Physics, Vietnam Academy of Science and Technology, Vietnam. [PI]
+  short: Institute of Physics grants
 - name: 2020, Institutional Program for Young Researchers, Vietnam Academy of Science and Technology, Vietnam. [PI] 
+  short: Young researcher program
 - name: 2016, BK21+ Fellowship for Ph.D. Student Research Abroad. [PI]
+  short: BK21+ fellowship
