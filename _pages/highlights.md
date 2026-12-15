@@ -115,20 +115,45 @@ permalink: /highlights/
 </div>
 
 <h2 class="hx-heading" id="awards">Awards</h2>
+{% assign career = site.data.awards | where: "career", true %}
+{% assign student = site.data.awards | where_exp: "a", "a.career != true" %}
 <div class="hx-awards">
-{% for award in site.data.awards %}
+{% for award in career %}
   {% assign a_date = award.name | split: ", " | first %}
   {% assign a_rest = award.name | remove_first: a_date | remove_first: ", " | strip %}
   {% assign a_title = a_rest | split: ", " | first %}
   {% assign a_org = a_rest | remove_first: a_title | remove_first: ", " %}
   {% if forloop.first %}
-  <article class="hx-award-lead"><span class="hx-year">{{ a_date }}</span><h3>{{ a_title }}</h3><p>{{ a_org }}</p></article>
-  <ul>
+  <article class="hx-award-lead">
+    {% if award.image %}<a class="hx-award-photo" href="{{ site.baseurl }}/images/{{ award.image }}" target="_blank"><img src="{{ site.baseurl }}/images/{{ award.image }}" alt="{{ a_title }}, {{ a_org }}" loading="lazy"></a>{% endif %}
+    <div>
+      <span class="hx-year">{{ a_date }}</span>
+      <h3>{{ a_title }}</h3>
+      <p>{{ a_org }}</p>
+      {% if award.note %}<p class="hx-award-note">{{ award.note }}</p>{% endif %}
+    </div>
+  </article>
+  <div class="hx-award-lists">
+    <div>
+      <h3>Research</h3>
+      <ul>
   {% else %}
-    <li><b>{{ a_date }}</b><span>{{ a_title }}</span></li>
+        <li><b>{{ a_date }}</b><span>{{ a_title }}<small>{{ a_org }}</small></span></li>
   {% endif %}
 {% endfor %}
-  </ul>
+      </ul>
+    </div>
+    <div>
+      <h3>As a student</h3>
+      <ul>
+      {% for award in student %}
+        {% assign a_date = award.name | split: ", " | first %}
+        {% assign a_title = award.name | remove_first: a_date | remove_first: ", " | strip | split: ", " | first %}
+        <li><b>{{ a_date }}</b><span>{{ a_title }}</span></li>
+      {% endfor %}
+      </ul>
+    </div>
+  </div>
 </div>
 
 <h2 class="hx-heading" id="timeline">The path so far</h2>
