@@ -1,12 +1,32 @@
-# Key results shown on /highlights/, grouped by theme. Keep three results per theme so the rows stay full.
+# Key results shown on /highlights/, grouped by theme. Keep three results per theme so the rows stay full;
+# a result with a video spans the whole row, so it does not count towards the three.
 #   paper: the entry's key in assets/ref.bib (journal, year, DOI and my role are read from there)
 #   art: the drawing in images/highlights/<art>.svg; ink: light or dark text on top of it
 #   stat / stat_label: the headline number, as reported in the paper's abstract
+#   video: images/highlights/<video>.mp4 with <video>.jpg as its still; shown instead of a drawing,
+#          with badge, facts (a short list of further numbers) and caption (what the animation shows)
 - theme: Absorbing light
   intro: >-
     Carbon nanostructures that swallow almost all light, for space optics and solar heat.
     <a href="https://doi.org/10.1002/admt.71446" target="_blank">My 2026 review</a> sets out a design framework for the field.
   results:
+    - paper: chu2026hierarchical
+      video: alumina-cnf
+      badge: New paper, December 2026
+      stat: "0.28%"
+      stat_label: of light reflected, ultraviolet to near‑infrared (0.3–2.5 µm)
+      facts:
+        - "<b>0.45%</b> reflected in the mid‑infrared, 2.5–15 µm"
+        - "<b>&gt;92%</b> absorbed by the porous alumina alone, 0.3–15 µm"
+        - "<b>~20% to 99%</b> infrared emissivity, set by layer thickness"
+      title: Ultra-black 3D-printed aluminum, with tunable infrared emissivity
+      summary: >-
+        Hard anodizing a 3D-printed, copper-rich aluminum alloy dissolves its copper phases and leaves a porous alumina that traps light.
+        Nickel and carbon nanofibers grown through the pores then make it ultra-black.
+      caption: >-
+        How it is made: a laser-printed Al2139 block is hard anodized into porous alumina,
+        nickel is added, and carbon nanofibers grow from it through the pores. Schematic, not to scale.
+
     - paper: truong2024super
       art: super-black
       ink: light

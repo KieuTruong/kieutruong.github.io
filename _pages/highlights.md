@@ -56,6 +56,25 @@ permalink: /highlights/
     {% if cite contains 'pub-role">Co-corresponding' %}{% assign role = "Co-corresponding author" %}
     {% elsif cite contains 'pub-role">Co-first' %}{% assign role = "Co-first author" %}
     {% elsif author1 contains 'class="me"' %}{% assign role = "First author" %}{% endif %}
+    {% if h.video %}
+    {% comment %} A result with an animation spans the row: the film on top, then the story, the number and the facts {% endcomment %}
+    <article class="hx-result hx-feature" id="{{ h.paper }}-result">
+      <figure class="hx-film">
+        <video src="{{ site.baseurl }}/images/highlights/{{ h.video }}.mp4" poster="{{ site.baseurl }}/images/highlights/{{ h.video }}.jpg" muted loop playsinline controls preload="none" aria-label="Animation: {{ h.caption | strip_html }}"></video>
+        <figcaption>{{ h.caption }}</figcaption>
+      </figure>
+      <div class="hx-feature-text">
+        <div class="hx-feature-head">
+          <span class="hx-badge">{{ h.badge }}</span>
+          <h3>{{ h.title }}</h3>
+          <p class="hx-story">{{ h.summary }}</p>
+          <p class="hx-meta"><a href="https://doi.org/{{ doi }}" target="_blank">{{ journal }}</a>, {{ year }}<br>{{ role }}</p>
+        </div>
+        <p class="hx-feature-num"><span class="hx-num">{{ h.stat }}</span><span class="hx-num-label">{{ h.stat_label }}</span></p>
+        <ul class="hx-facts">{% for f in h.facts %}<li>{{ f }}</li>{% endfor %}</ul>
+      </div>
+    </article>
+    {% else %}
     <article class="hx-result" id="{{ h.paper }}-result">
       <a class="hx-poster is-{{ h.ink }}" href="https://doi.org/{{ doi }}" target="_blank" aria-label="Read the paper: {{ h.title }}">
         <img src="{{ site.baseurl }}/images/highlights/{{ h.art }}.svg" alt="" loading="lazy">
@@ -68,6 +87,7 @@ permalink: /highlights/
       <p class="hx-story">{{ h.summary }}</p>
       <p class="hx-meta"><a href="https://doi.org/{{ doi }}" target="_blank">{{ journal }}</a>, {{ year }}<br>{{ role }}</p>
     </article>
+    {% endif %}
   {% endfor %}
   </div>
 </section>
@@ -219,3 +239,24 @@ permalink: /highlights/
 </div>
 
 </div>
+
+<script>
+(function () {
+  var films = document.querySelectorAll('.hx-film video');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+  if (still || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { if (!v.dataset.paused) v.play().catch(function () {}); }
+      else if (!v.paused) { v.dataset.auto = '1'; v.pause(); }
+    });
+  }, { threshold: .5 });
+  films.forEach(function (v) {
+    // A reader who pauses it keeps it paused
+    v.addEventListener('pause', function () { if (v.dataset.auto) { delete v.dataset.auto; } else { v.dataset.paused = '1'; } });
+    v.addEventListener('play', function () { delete v.dataset.paused; });
+    io.observe(v);
+  });
+})();
+</script>

@@ -724,6 +724,52 @@ body:has(.hx-page) { overflow-x: clip; }
 .hx-meta { font-size: .9rem; line-height: 1.5; color: var(--text-2); margin-top: 12px !important; a { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; } a:hover { color: var(--accent); } }
 .hx-more { font-size: 1.02rem; line-height: 1.55; color: var(--text-2); margin: 30px 0 0 !important; a { font-weight: 700; } }
 
+// A result with an animation: a dark slab across the row, the film on top
+.hx-feature {
+  grid-column: 1 / -1;
+  background: var(--hx-ink);
+  color: #fff;
+  h3 { color: #fff; font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 16px 0 12px; }
+  .hx-story { color: rgba(255, 255, 255, .78); }
+  .hx-meta { color: rgba(255, 255, 255, .66); a { color: #fff; } a:hover { color: var(--hx-award); } }
+}
+:root:not([data-theme="light"]) .hx-feature { background: #1a1d26; }
+.hx-film {
+  margin: 0;
+  video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0b0e16; }
+  figcaption { padding: 12px 32px 0; font-size: .82rem; line-height: 1.45; color: rgba(255, 255, 255, .58); }
+}
+.hx-feature-text {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+  gap: 32px;
+  align-items: start;
+  padding: 24px 32px 34px;
+}
+.hx-badge { display: inline-block; background: var(--hx-paper); color: var(--hx-ink); font-size: .74rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; padding: 5px 10px; }
+.hx-feature-num {
+  padding-top: 40px;
+  .hx-num { font-size: clamp(3.4rem, 6vw, 4.6rem); color: #ffb62e; }
+  .hx-num-label { color: rgba(255, 255, 255, .8); }
+}
+.hx-facts {
+  list-style: none;
+  padding: 0;
+  margin: 40px 0 0;
+  border-top: 2px solid rgba(255, 255, 255, .85);
+  li { padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, .2); font-size: .93rem; line-height: 1.4; color: rgba(255, 255, 255, .78); }
+  b { display: block; font-size: 1.2rem; font-weight: 800; color: #fff; }
+}
+@media (max-width: 899px) {
+  .hx-feature-text { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hx-feature-head { grid-column: 1 / -1; }
+  .hx-feature-num, .hx-facts { padding-top: 0; margin-top: 0; }
+}
+@media (max-width: 599px) {
+  .hx-feature-text { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 20px 20px 26px; }
+  .hx-film figcaption { padding: 10px 20px 0; }
+}
+
 // Projects: one block of colour, the one I lead on top
 .hx-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .hx-tile {

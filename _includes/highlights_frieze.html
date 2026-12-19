@@ -1,4 +1,4 @@
-{% comment %} The row of drawings used on /highlights/ and the home page. Parameter base: page the tiles link into. {% endcomment %}
+{% comment %} The row of drawings (results with a video are left out) used on /highlights/ and the home page. Parameter base: page the tiles link into. {% endcomment %}
 <nav class="hx-frieze" aria-label="Key results">
-{% for group in site.data.highlights %}{% for h in group.results %}<a href="{{ include.base }}#{{ h.paper }}-result" title="{{ h.title }}"><img src="{{ site.baseurl }}/images/highlights/{{ h.art }}.svg" alt="{{ h.title }}"></a>{% endfor %}{% endfor %}
+{% for group in site.data.highlights %}{% for h in group.results %}{% if h.art %}<a href="{{ include.base }}#{{ h.paper }}-result" title="{{ h.title }}"><img src="{{ site.baseurl }}/images/highlights/{{ h.art }}.svg" alt="{{ h.title }}"></a>{% endif %}{% endfor %}{% endfor %}
 </nav>
