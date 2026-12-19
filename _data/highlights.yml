@@ -1,7 +1,7 @@
 # Key results shown on /highlights/, grouped by theme. Keep three results per theme so the rows stay full;
 # a result with a video spans the whole row, so it does not count towards the three.
 #   paper: the entry's key in assets/ref.bib (journal, year, DOI and my role are read from there)
-#   art: the drawing in images/highlights/<art>.svg; ink: light or dark text on top of it
+#   art: the schematic in images/highlights/<art>.svg (keep its foot plain for the number); ink: light or dark text on top of it
 #   stat / stat_label: the headline number, as reported in the paper's abstract
 #   video: images/highlights/<video>.mp4 with <video>.jpg as its still; shown instead of a drawing,
 #          with badge, facts (a short list of further numbers) and caption (what the animation shows)

@@ -574,17 +574,17 @@ h4.bibliography {
 .hx-frieze {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  height: clamp(110px, 17vw, 190px);
+  // Each tile 0.8 as tall as it is wide: the whole schematic shows, the foot is cut off
+  aspect-ratio: 7.5;
   overflow: hidden;
   background: var(--hx-ink);
   a { display: block; overflow: hidden; height: 100%; }
-  // Taller than its window: the empty foot of each drawing is kept for the number on the posters
-  img { width: 100%; height: 130%; object-fit: cover; object-position: 50% 0; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
-  a:nth-child(3) img { object-position: 84% 0; }
+  // Full width, cut at the bottom: the plain foot of each schematic is kept for the number on the posters
+  img { width: 100%; height: auto; aspect-ratio: 5 / 6; transform-origin: 50% 0; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
   a:hover img { transform: scale(1.08); }
 }
 // On its own page the frieze runs edge to edge
-.hx-page .hx-frieze { width: 100vw; margin-left: calc(50% - 50vw); height: clamp(190px, 21vw, 340px); }
+.hx-page .hx-frieze { width: 100vw; margin-left: calc(50% - 50vw); }
 body:has(.hx-page) { overflow-x: clip; }
 
 // Home page band, below the profile
@@ -593,7 +593,6 @@ body:has(.hx-page) { overflow-x: clip; }
   background: var(--hx-ink);
   border-radius: 18px;
   overflow: hidden;
-  .hx-frieze { height: clamp(120px, 16vw, 170px); }
 }
 .hx-banner-text {
   display: flex;
@@ -852,8 +851,7 @@ body:has(.hx-page) { overflow-x: clip; }
 }
 @media (max-width: 767px) {
   .hx-heading { margin: 64px 0 22px; }
-  .hx-frieze { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); height: 210px !important; }
-  .hx-page .hx-frieze { height: 290px !important; }
+  .hx-frieze { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); aspect-ratio: 1.875; }
   .hx-banner-text { padding: 20px; }
   .hx-results { grid-template-columns: minmax(0, 1fr); }
   .hx-projects, .hx-patents { grid-template-columns: minmax(0, 1fr); }
