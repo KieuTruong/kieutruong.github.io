@@ -17,6 +17,17 @@ permalink: /about/
   </div>
 </div>
 
+{% if site.data.experience %}
+<div class="jumbotron" markdown="0">
+  <h3 class="section-title"><i class="fa fa-briefcase"></i> Academic experience</h3>
+  <ul class="timeline">
+    {% for job in site.data.experience %}
+      <li><span class="tl-date">{{ job.date }}</span><span class="tl-text"><b>{{ job.role }}</b><br>{{ job.place }}</span></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
 <div class="jumbotron" markdown="0">
   <h3 class="section-title"><i class="fa fa-graduation-cap"></i> Education</h3>
   <ul class="timeline">
