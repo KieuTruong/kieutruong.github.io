@@ -3,11 +3,11 @@
 # The home page hides the visitor box while visits is 0.
 updated: 22 December 2026
 since: November 2026
-visits: 539
+visits: 547
 country_count: 15
 # Countries with the most visits
 countries:
-  - {name: "Vietnam", count: 494}
+  - {name: "Vietnam", count: 502}
   - {name: "United States", count: 20}
   - {name: "South Korea", count: 6}
   - {name: "France", count: 4}
