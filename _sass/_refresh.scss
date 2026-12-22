@@ -289,6 +289,26 @@ img { border-radius: 10px; }
 }
 
 // ---------- Timeline (news, education, grants, awards) ----------
+// Entries with a university logo: a white tile (so it also reads in dark mode) left of the text
+.timeline.has-logos li {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 16px;
+  min-height: 92px;
+  &:last-child { min-height: 78px; }
+}
+.tl-logo {
+  grid-row: 1 / 3;
+  width: 76px;
+  height: 76px;
+  padding: 7px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  &:empty { visibility: hidden; }
+  img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
+}
 .timeline {
   list-style: none;
   padding: 0;

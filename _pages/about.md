@@ -19,11 +19,11 @@ permalink: /about/
 
 <div class="jumbotron" markdown="0">
   <h3 class="section-title"><i class="fa fa-graduation-cap"></i> Education</h3>
-  <ul class="timeline">
+  <ul class="timeline has-logos">
     {% for education in member.education %}
       {% assign edu_date = education | split: ")" | first | remove: "(" %}
       {% assign edu_text = education | remove_first: "(" | remove_first: edu_date | remove_first: ")" | strip %}
-      <li><span class="tl-date">{{ edu_date | replace: "-", "–" }}</span><span class="tl-text">{{ edu_text }}</span></li>
+      <li>{% include institution_logo.html text=edu_text %}<span class="tl-date">{{ edu_date | replace: "-", "–" }}</span><span class="tl-text">{{ edu_text }}</span></li>
     {% endfor %}
   </ul>
 </div>
@@ -32,9 +32,9 @@ permalink: /about/
 {% if site.data.experience %}
 <div class="jumbotron" markdown="0">
   <h3 class="section-title"><i class="fa fa-briefcase"></i> Academic experience</h3>
-  <ul class="timeline">
+  <ul class="timeline has-logos">
     {% for job in site.data.experience %}
-      <li><span class="tl-date">{{ job.date }}</span><span class="tl-text"><b>{{ job.role }}</b><br>{{ job.place }}</span></li>
+      <li>{% include institution_logo.html text=job.place %}<span class="tl-date">{{ job.date }}</span><span class="tl-text"><b>{{ job.role }}</b><br>{{ job.place }}</span></li>
     {% endfor %}
   </ul>
 </div>

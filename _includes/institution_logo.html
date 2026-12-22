@@ -1,0 +1,2 @@
+{% comment %} Logo tile for a timeline entry; parameter text: the entry's text, matched against _data/institutions.yml {% endcomment %}
+<span class="tl-logo">{% for i in site.data.institutions %}{% if include.text contains i.match %}<img src="{{ site.baseurl }}/images/logos/{{ i.logo }}" alt="{{ i.match }} logo" loading="lazy">{% break %}{% endif %}{% endfor %}</span>

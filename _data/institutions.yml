@@ -1,0 +1,11 @@
+# Logos on /about/: shown beside any education or experience entry whose text contains "match"
+- match: Sungkyunkwan University
+  logo: skku.svg
+- match: Vietnam National University in Ho Chi Minh City
+  logo: hcmus.png
+- match: VinUniversity
+  logo: vinuni.png
+- match: Hanbat National University
+  logo: hanbat.svg
+- match: Vietnam Academy of Science and Technology
+  logo: vast.png
