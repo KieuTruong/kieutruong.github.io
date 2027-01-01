@@ -156,6 +156,8 @@ HTML commands and CSS styles can be directly used in a markdown files.
 
 The publications and talks are now listed via Jekyll Scholar.
 The bibliography file `ref.bib` is located in the `assets/` directory.
+
+Each entry needs a `topic` (`light`, `catalysis`, `carbon` or `electronics`) for the filters on the Publications page. For an entry with a `cover`, also save a copy about 240 px wide as `images/covers/<cover file name>.jpg`; without it the page loads the full-size cover.
 Modify according to your needs.
 
 ## Hosting

@@ -3,8 +3,22 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>{% if page.title %}{{ page.title | escape }} - {{ site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
-  <meta name="description" content="{{ site.description }}">
+  {% assign p_desc = page.description | default: site.description | strip | escape %}
+  {% capture p_title %}{% if page.title and page.url != '/' %}{{ page.title | escape }} - {{ site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}{% endcapture %}
+  {% capture p_url %}{{ site.url }}{{ site.baseurl }}{{ page.url | replace: 'index.html', '' }}{% endcapture %}
+  <title>{{ p_title }}</title>
+  <meta name="description" content="{{ p_desc }}">
+
+  <!-- Preview card when a page is shared (LinkedIn, Facebook, messages); the picture is 1200 x 630 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:title" content="{{ p_title }}">
+  <meta property="og:description" content="{{ p_desc }}">
+  <meta property="og:url" content="{{ p_url }}">
+  <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/images/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Apply the saved light/dark choice before the page paints (dark by default) -->
   <script>
@@ -17,12 +31,30 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}?v={{ site.time | date: "%s" }}">
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
+  <link rel="canonical" href="{{ p_url }}">
   <link rel="shortcut icon" type ="image/x-icon" href="{{ site.url }}{{ site.baseurl }}/favicon.ico">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+
+{% if page.url == '/' %}{% assign me = site.data.pi | first %}
+  <!-- Who this site is about, for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Thuy-Kieu Truong",
+    "honorificSuffix": "Ph.D.",
+    "jobTitle": "Postdoctoral Researcher",
+    "affiliation": { "@type": "Organization", "name": "Center for Materials Innovation & Technology, VinUniversity" },
+    "url": "{{ site.url }}{{ site.baseurl }}/",
+    "image": "{{ site.url }}{{ site.baseurl }}/images/{{ me.photo }}",
+    "knowsAbout": {{ me.keywords | jsonify }},
+    "sameAs": [{{ me.orcid | jsonify }}, {{ me.scholar | jsonify }}, {{ me.researchgate | jsonify }}, {{ me.github | jsonify }}]
+  }
+  </script>
+{% endif %}
 
 {% if jekyll.environment == 'production' %}
 {% include analytics.html %}

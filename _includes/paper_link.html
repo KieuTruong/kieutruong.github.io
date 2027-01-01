@@ -1,0 +1,6 @@
+{% comment %} Link to a paper in assets/ref.bib, written as "Journal, year". Parameter paper: its key. {% endcomment %}
+{%- capture cite %}{% bibliography --query @*[key={{include.paper}}] %}{% endcapture -%}
+{%- assign journal = cite | split: "<i>" | slice: 1 | first | split: "</i>" | first -%}
+{%- assign year = cite | split: " (20" | slice: 1 | first | slice: 0, 2 | prepend: "20" -%}
+{%- assign doi = cite | split: 'href="https://doi.org/' | slice: 1 | first | split: '"' | first -%}
+<a href="https://doi.org/{{ doi }}" target="_blank">{{ journal }}, {{ year }}</a>

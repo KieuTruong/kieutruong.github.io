@@ -1,0 +1,7 @@
+{% comment %} One grant, stored as "YEAR, text [role]". Parameter grant: the text. {% endcomment %}
+{% assign g_date = include.grant | split: ", " | first %}
+{% assign g_rest = include.grant | remove_first: g_date | remove_first: ", " | strip %}
+{% assign g_text = g_rest | split: " [" | first %}
+{% assign g_role = "" %}
+{% if g_rest contains " [" %}{% assign g_role = g_rest | split: " [" | last | remove: "]" %}{% endif %}
+<li><span class="tl-date">{{ g_date | replace: "-", "–" }}</span><span class="tl-text">{{ g_text }}{% if g_role != "" %} <span class="tl-tag">{{ g_role }}</span>{% endif %}</span></li>

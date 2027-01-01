@@ -1,25 +1,15 @@
-<section id="footer">
+<footer id="footer">
+  {% assign me = site.data.pi | first %}
   <div class="container-footer">
-    <div class="row">
-      <div class="col-sm-4">
-        <h5>About</h5>
-        <p>{{ site.affiliation }}</p>
-      </div>
-
-      <div class="col-sm-4">
-        <h5>Contact</h5>
-        <p>{{ site.contact }}</p>
-      </div>
-
-      <div class="col-sm-4">
-        <h5>Coordinates</h5>
-        <p>{{ site.location }}</p>
-      </div>
+    <div>
+      <p class="footer-call">Let’s work together</p>
+      <p>I welcome collaboration in materials science, energy engineering and applied physics.</p>
+      {% include profile_links.html member=me %}
     </div>
-
-    <p class="copyright">&copy; {{ "now" | date: "%Y" }} {{ site.title | escape }}</p>
+    <address>{{ site.affiliation }}</address>
   </div>
-</section>
+  <p class="copyright">&copy; {{ "now" | date: "%Y" }} {{ site.title | escape }}</p>
+</footer>
 
 <script src="{{ "/assets/javascript/bootstrap/bootstrap.bundle.min.js" | relative_url }}"></script>
 <script>

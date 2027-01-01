@@ -1,0 +1,12 @@
+{% comment %} A selected paper on the home page: cover, title, one line and the journal. Parameters: paper (key in ref.bib), title, note. {% endcomment %}
+{% capture cite %}{% bibliography --query @*[key={{include.paper}}] %}{% endcapture %}
+{% assign cover = cite | split: 'class="pub-cover" src="' | slice: 1 | first | split: '"' | first %}
+{% assign doi = cite | split: 'href="https://doi.org/' | slice: 1 | first | split: '"' | first %}
+<article class="pick">
+  <a href="https://doi.org/{{ doi }}" target="_blank" tabindex="-1" aria-hidden="true">{% if cover %}<img src="{{ cover }}" alt="" loading="lazy">{% endif %}</a>
+  <div>
+    <h3><a href="https://doi.org/{{ doi }}" target="_blank">{{ include.title }}</a></h3>
+    <p>{{ include.note }}</p>
+    <p class="pick-meta">{% include paper_link.html paper=include.paper %}</p>
+  </div>
+</article>

@@ -1,44 +1,63 @@
-# Research topics shown on /research/. Images live in images/research/.
-- tag: Current focus
-  title: Carbon nanostructures for optics & electrocatalysts for clean energy
-  image: research/overview.jpg
+# The three themes on /research/, in the order shown.
+#   id:     the topic tag used in assets/ref.bib; the page counts and links the papers with it
+#   art:    a schematic in images/highlights/<art>.svg; ink: light or dark text on top of it
+#   stat:   the headline number, as reported in the abstract of the paper under `paper`
+#   work:   results, each with the key of its paper in assets/ref.bib
+- id: light
+  title: Materials that absorb light
+  short: light absorbers
+  art: super-black
+  ink: light
+  stat: ">99%"
+  stat_label: of light absorbed, UV to mid‑infrared
   summary: >-
-    My current work connects two directions: carbon nanostructures engineered to control light,
-    and low-cost electrocatalysts that produce hydrogen efficiently, including directly from seawater.
-  highlights:
-    - Highly aligned CNT sheets acting as both transparent conductors and liquid-crystal alignment layers
-    - Carbon nanofiber coatings on aluminum giving >99% broadband light absorption
-    - Anion–cation doping that turns Ni(OH)<sub>2</sub> amorphous and boosts hydrogen production
-    - Doped quaternary metal phosphides for stable hydrogen evolution in natural seawater
+    Stray light blinds satellite optics, and wasted sunlight could be heat. I grow carbon nanofibers and
+    nanotubes into textures that trap nearly every photon, on rigid metal and on stretchable rubber.
+  work:
+    - text: Carbon nanofibers grown directly on commercial anodized aluminum, using the nickel already inside it
+      paper: truong2024super
+    - text: A porous alumina route for 3D-printed aluminum that reflects only 0.28% of light and tunes infrared emissivity
+      paper: chu2026hierarchical
+    - text: Coated optical baffles with over 10 dB less stray light than black anodizing
+      paper: yuk2025direct
+    - text: A stretchable, floating sheet that absorbs 98% of light for desalination and de-icing
+      paper: truong2025highly
 
-- tag: Optics & photothermal
-  title: Carbon nanostructure–based broadband light absorbers
-  image: research/super-black.jpg
+- id: catalysis
+  title: Hydrogen from seawater, ammonia from waste
+  short: electrocatalysis and hydrogen
+  art: seawater
+  ink: light
+  stat: ">100 h"
+  stat_label: stable in natural seawater
   summary: >-
-    Two scalable routes to "super-black" materials: a rigid coating for precision optics and a
-    flexible composite for solar-thermal energy conversion.
-  highlights:
-    - "Rigid coating: carbon nanofibers grown by CVD directly on Al(6061) using its embedded nickel; >99% absorption from UV to mid-IR for stray-light suppression in satellite optical baffles"
-    - "Flexible composite: CNTs in a stretchable, 3D-patterned Ecoflex matrix made by solvent-free drop-casting; ~98% absorption from UV to NIR for solar desalination and de-icing"
+    Green hydrogen should not need fresh water or platinum. I work on low-cost catalysts whose atoms and
+    interfaces are tuned to run in natural seawater, and to turn nitrogen pollution into useful ammonia.
+  work:
+    - text: A ruthenium-doped phosphide that outperforms commercial 20% Pt/C at high current density
+      paper: tran2024dopant
+    - text: Anion–cation doping that turns nickel hydroxide amorphous and lowers the energy cost of hydrogen
+      paper: le2024crystalline
+    - text: Paired cobalt and ruthenium atoms that convert nitrite into ammonia
+      paper: truong2026
 
-- tag: Displays
-  title: Aligned CNT sheets for liquid crystal displays
-  image: research/cnt-sheet.jpg
+- id: carbon
+  title: Carbon nanotube sheets and yarns
+  short: nanotubes and graphene
+  art: yarn
+  ink: dark
+  stat: "1065"
+  stat_unit: mF cm<sup>−2</sup>
+  stat_label: maximum electrode capacitance
   summary: >-
-    Turning as-deposited CNT sheets, which suffer from poor adhesion, waviness and protruding tubes,
-    into uniform functional films through multi-step surface engineering.
-  highlights:
-    - Chemical treatments (ethanol wash, HMDS) to improve adhesion to the substrate
-    - A 100 nm SiO<sub>2</sub> overlayer for flatness and electrical insulation
-    - Resulting sheets align liquid crystals and work as homogeneous transparent heaters
-
-- tag: Smart fibers
-  title: CNT yarns for smart actuators and flexible devices
-  image: research/cnt-yarn.jpg
-  summary: >-
-    Yarns twisted from aligned CNT sheets are strong, light, conductive and porous, which makes them
-    a platform for next-generation smart materials.
-  highlights:
-    - "Energy storage: ZnO nanorods coated with Ni–Co hydroxide give a supercapacitor yarn that keeps nearly 100% of its capacity when bent to 160°"
-    - "Flexible superconductors: NbN-coated sheets twisted into yarn that still works when tied in a knot"
-    - "Actuators: paraffin-filled yarns twist when heated, for example to open and close window blinds with daily temperature changes"
+    Aligned carbon nanotubes can be drawn into transparent sheets and twisted into yarn: strong, light and
+    conductive. They become the working part of bendable energy storage, displays and smart actuators.
+  work:
+    - text: A supercapacitor yarn that keeps nearly 100% of its capacity when bent to 150°
+      paper: le2020synergetic
+    - text: One nanotube sheet that is both the transparent electrode and the alignment layer of a liquid crystal
+      paper: rahman2018incorporation
+    - text: A paraffin-filled yarn that twists with the daily change in temperature
+      paper: suh2016torsional
+    - text: Flexible superconducting yarn made by coating nanotube sheets with niobium nitride
+      paper: kim2017carbon

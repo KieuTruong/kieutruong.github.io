@@ -1,7 +1,6 @@
 ---
 title: "Highlights"
 layout: gridlay
-sitemap: false
 permalink: /highlights/
 ---
 
@@ -26,8 +25,6 @@ permalink: /highlights/
 {% assign y0 = 2005 %}
 {% assign y1 = 2028 %}
 {% assign n_years = y1 | minus: y0 | plus: 1 %}
-
-{% include highlights_fonts.html %}
 
 <div class="hx hx-page" markdown="0">
 

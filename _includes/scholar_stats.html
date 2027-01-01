@@ -25,7 +25,9 @@
     flex-wrap:wrap;
     gap:8px;
 }
-.gs-head h3, .gs-head h4{ margin:0; }
+.gs-head h2{ margin:0; }
+.gs.is-compact{ grid-template-columns:minmax(0,1fr); gap:32px; }
+.gs.is-compact .gs-chart{ background:none; padding:0; }
 .gs-head .gs-src{ color:var(--gs-text-3); font-size:0.85em; }
 
 .gs-tiles{
@@ -35,7 +37,7 @@
 }
 .gs-tile{
     background:var(--gs-tile);
-    border-radius:8px;
+    border-radius:0;
     padding:16px 14px;
     display:flex;
     flex-direction:column;
@@ -53,7 +55,7 @@
 
 .gs-chart{
     background:var(--gs-tile);
-    border-radius:8px;
+    border-radius:0;
     padding:14px 14px 8px;
     display:flex;
     flex-direction:column;
@@ -115,8 +117,8 @@
     z-index:2;
 }
 .gs-col:hover .gs-tip, .gs-col:focus .gs-tip{ opacity:1; }
-.gs-col:first-child .gs-tip{ left:0; transform:none; }
-.gs-col:last-child .gs-tip{ left:auto; right:0; transform:none; }
+.gs-col:nth-child(-n+3) .gs-tip{ left:0; transform:none; }
+.gs-col:nth-last-child(-n+3) .gs-tip{ left:auto; right:0; transform:none; }
 .gs-years{
     display:flex;
     gap:2px;
@@ -151,12 +153,13 @@
 </style>
 
 <div class="gs-wrap" markdown="0">
-<div class="gs">
+<div class="gs{% if include.compact %} is-compact{% endif %}">
   <div class="gs-head">
-    {% if include.compact %}<h4>Citation metrics</h4>{% else %}<h3>Citation metrics</h3>{% endif %}
+    <h2 class="section-title">{% if include.compact %}Citations per year{% else %}Citation metrics{% endif %}</h2>
     <a class="gs-src" href="{{ gs.profile }}" target="_blank">Google Scholar · updated {{ gs.updated }}</a>
   </div>
 
+  {% unless include.compact %}{% comment %} The home page shows these numbers under the introduction {% endcomment %}
   <div class="gs-tiles">
     <div class="gs-tile">
       <span class="gs-label">Citations</span>
@@ -175,8 +178,9 @@
     </div>
   </div>
 
+  {% endunless %}
   <div class="gs-chart">
-    <span class="gs-label">Citations per year</span>
+    {% unless include.compact %}<span class="gs-label">Citations per year</span>{% endunless %}
     <div class="gs-plot" aria-hidden="true">
       {% for y in gs.per_year %}
       {% assign pct = y.count | times: 100.0 | divided_by: gs_max %}

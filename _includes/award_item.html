@@ -1,0 +1,3 @@
+{% comment %} One award, stored as "YEAR, text". Parameter award: the text. {% endcomment %}
+{% assign a_date = include.award | split: ", " | first %}
+<li><span class="tl-date">{{ a_date }}</span><span class="tl-text">{{ include.award | remove_first: a_date | remove_first: ", " | strip }}</span></li>

@@ -1,25 +1,32 @@
 ---
 title: "Research"
+description: "Research of Dr. Thuy-Kieu Truong: super-black and photothermal materials, electrocatalysts for hydrogen from seawater, and carbon nanotube sheets and yarns."
 layout: gridlay
-sitemap: false
 permalink: /research/
 ---
 
 <h1 class="page-title">Research</h1>
-<p class="page-lead">I design carbon nanostructures and electrocatalysts for energy conversion, storage and light management, from mechanism to scalable synthesis. Click any figure to view it full size.</p>
+<p class="page-lead">Three lines of work share one idea: control the structure at the nanoscale, then make it in a way that scales.</p>
 
-{% for topic in site.data.research %}
-<article class="jumbotron research-card" markdown="0">
-  <a href="{{ site.url }}{{ site.baseurl }}/images/{{ topic.image }}" target="_blank"><img src="{{ site.url }}{{ site.baseurl }}/images/{{ topic.image }}" alt="{{ topic.title }}" loading="lazy"></a>
-  <div class="research-body">
-    <span class="research-tag">{{ topic.tag }}</span>
-    <h3>{{ topic.title }}</h3>
-    <p>{{ topic.summary }}</p>
-    {% if topic.highlights %}
-    <ul>
-      {% for item in topic.highlights %}<li>{{ item }}</li>{% endfor %}
-    </ul>
-    {% endif %}
+{% for theme in site.data.research %}
+{% capture n_papers %}{% bibliography_count --query @*[topic={{theme.id}}] %}{% endcapture %}
+<section class="theme hx" id="{{ theme.id }}" markdown="0">
+  <div class="theme-art">
+    <div class="hx-poster is-{{ theme.ink }}">
+      <img src="{{ site.baseurl }}/images/highlights/{{ theme.art }}.svg" alt="">
+      <p class="hx-figure">
+        <span class="hx-num">{{ theme.stat }}{% if theme.stat_unit %} <small>{{ theme.stat_unit }}</small>{% endif %}</span>
+        <span class="hx-num-label">{{ theme.stat_label }}</span>
+      </p>
+    </div>
   </div>
-</article>
+  <div class="theme-text">
+    <h2>{{ theme.title }}</h2>
+    <p class="theme-summary">{{ theme.summary }}</p>
+    <ul class="theme-work">
+      {% for item in theme.work %}<li>{{ item.text }} <span>{% include paper_link.html paper=item.paper %}</span></li>{% endfor %}
+    </ul>
+    <p><a class="see-all" href="{{ site.baseurl }}/publications/?topic={{ theme.id }}">All {{ n_papers | strip }} publications on {{ theme.short }} <i class="fa fa-arrow-right"></i></a></p>
+  </div>
+</section>
 {% endfor %}

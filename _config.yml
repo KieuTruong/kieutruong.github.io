@@ -1,9 +1,11 @@
 # Site settings
 title: Thuy-Kieu Truong, Ph.D.
 email: 05vinamilk@gmail.com
-description: Academic Webpage of Dr. Thuy-Kieu Truong
+description: >-
+  Dr. Thuy-Kieu Truong, materials scientist at VinUniversity, designs super-black coatings,
+  photothermal materials and electrocatalysts that turn seawater into hydrogen.
 baseurl: ""
-url: ""
+url: "https://kieutruong.github.io"
 
 # Google analytics ID: Uncomment and your own, if you like
 # google_analytics: XX
@@ -15,19 +17,10 @@ goatcounter: kieutruong
 
 # Footer info
 affiliation: >
-  Thuy-Kieu Truong<br/>
+  <b>Thuy-Kieu Truong</b><br/>
   Postdoctoral Researcher<br/>
   Center for Materials Innovation & Technology<br/>
-  VinUniversity
-
-location: >
-  VinUniversity<br/>
-  Center for Materials Innovation & Technology<br/>
-  Gia Lam, Hanoi, Vietnam
-
-contact: >
-  <a href="mailto:05vinamilk@gmail.com" target="_blank"><i class="fa fa-envelope fa-1x"></i> Contact Thuy-Kieu Truong</a> <br/>
-  
+  VinUniversity, Gia Lam, Hanoi, Vietnam
 
 # Pages shown in navbar
 nav_pages:
@@ -35,7 +28,6 @@ nav_pages:
   - name: about
   - name: research
   - name: publications
-  - name: teaching
 
 
 include:
@@ -85,7 +77,7 @@ scholar:
   sort_by: year, month
   order: descending
 
-  bibtex_skip_fields: [abstract, month_numeric, cover, role, accepted, status]
+  bibtex_skip_fields: [abstract, month_numeric, cover, role, accepted, status, earlyview, topic]
 
   replace_strings: true
   join_strings: true

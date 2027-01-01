@@ -22,13 +22,24 @@
 {% if doi_parts.size > 1 %}{% assign bare_doi = doi_parts.last | prepend: "10." %}{% else %}{% assign bare_doi = entry.doi %}{% endif %}
 {% endif %}
 
-<div class="pub-row">
+{% comment %} Small copy of the cover, images/covers/<cover>.jpg (about 240 px wide); the full image is used until one is made {% endcomment %}
 {% if entry.cover %}
-<a class="pub-cover-link" href="{{ site.baseurl }}/images/{{ entry.cover }}" target="_blank"><img class="pub-cover" src="{{ site.baseurl }}/images/{{ entry.cover }}" alt="Journal cover" loading="lazy"></a>
+{% assign cover = entry.cover %}
+{% assign thumb = "/images/covers/" | append: entry.cover | append: ".jpg" %}
+{% assign found = site.static_files | where: "path", thumb | size %}
+{% if found > 0 %}{% assign cover = entry.cover | prepend: "covers/" | append: ".jpg" %}{% endif %}
+{% endif %}
+
+{% comment %} data-*: read by the filters on the Publications page. Lead: my name comes first, or the entry has a role {% endcomment %}
+{% assign marked = reference | highlight_author: entry.role %}
+{% assign author1 = marked | split: ", " | first %}
+<div class="pub-row" data-topic="{{ entry.topic }}" data-year="{{ entry.year }}"{% if entry.role or author1 contains 'class="me"' %} data-lead{% endif %}>
+{% if entry.cover %}
+<a class="pub-cover-link" href="{{ site.baseurl }}/images/{{ entry.cover }}" target="_blank"><img class="pub-cover" src="{{ site.baseurl }}/images/{{ cover }}" alt="Journal cover" loading="lazy"></a>
 {% endif %}
 <div class="pub-body">
 
-<div class="pub-ref">{{ reference | highlight_author: entry.role }}</div>
+<div class="pub-ref">{{ marked }}</div>
 
 <div class="pub-actions">
 {% if entry.role == 'co-first' %}
