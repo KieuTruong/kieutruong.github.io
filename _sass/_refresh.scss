@@ -125,7 +125,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   margin-bottom: 32px;
   font-family: $font-sans;
 
-  .navbar-brand { color: var(--text) !important; font-weight: 800; font-size: 1.05rem; letter-spacing: -.015em; }
+  .navbar-brand { display: inline-flex; align-items: center; gap: 10px; padding: 0; color: var(--text) !important; font-weight: 800; font-size: 1.05rem; letter-spacing: -.015em; }
   .nav-link {
     color: var(--text-2) !important;
     font-size: .95rem;
