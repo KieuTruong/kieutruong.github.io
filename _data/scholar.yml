@@ -2,12 +2,12 @@
 # .github/workflows/jekyll.yml (_scripts/update_scholar.py).
 # You can still edit these numbers by hand; the next successful update overwrites them.
 profile: https://scholar.google.com/citations?user=OCnQzOQAAAAJ&hl=en
-updated: December 2026
+updated: January 2027
 citations: 580
 h_index: 15
 i10_index: 19
 # "Since" column on Scholar
-since_year: 2021
+since_year: 2022
 citations_since: 454
 h_index_since: 12
 i10_index_since: 14
